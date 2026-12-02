@@ -3,19 +3,19 @@ from pygame.sprite import Sprite
 
 
 class Bullet(Sprite):
-    """Gəminin atdığı güllə."""
+    """Geminin atdigi gulle."""
 
     def __init__(self, ai_settings, screen, ship):
         super().__init__()
         self.screen = screen
 
-        # Gülləni (0, 0)-da yaradıb gəminin üst mərkəzinə köçürürük
+        # Gülləni (0, 0)-da yaradib geminin ustune kocururuk
         self.rect = pygame.Rect(0, 0, ai_settings.bullet_width,
                                 ai_settings.bullet_height)
         self.rect.centerx = ship.rect.centerx
         self.rect.top = ship.rect.top
 
-        # Hamar hərəkət üçün float mövqe
+        # Hamar hereket ucun float
         self.y = float(self.rect.y)
 
         self.color = ai_settings.bullet_color
