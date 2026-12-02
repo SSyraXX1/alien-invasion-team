@@ -10,15 +10,15 @@ class Settings:
         self.fps = 60
 
         # Gəmi parametrləri
-        self.ship_speed_factor = 1.5
-        self.ship_width = 60
-        self.ship_height = 48
+        self.ship_speed_factor = 8
+        self.ship_width = 120
+        self.ship_height = 100
 
         # Güllə parametrləri
         self.bullet_speed_factor = 3
-        self.bullet_width = 3
-        self.bullet_height = 15
-        self.bullet_color = (60, 60, 60)
+        self.bullet_width = 10
+        self.bullet_height = 18
+        self.bullet_color = (30, 110, 255)
         self.bullets_allowed = 3
 
         # Səs parametrləri
