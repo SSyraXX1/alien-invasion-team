@@ -9,17 +9,16 @@ import game_functions as gf
 
 
 def load_audio(ai_settings):
-    """Fon musiqisini başladır və atəş səsini yükləyir (fayl yoxdursa, səssiz davam edir)."""
     shoot_sound = None
     try:
         pygame.mixer.init()
     except pygame.error:
-        return None  # Səs kartı yoxdursa, oyun səssiz işləyir
+        return None 
 
     if os.path.exists(ai_settings.music_path):
         pygame.mixer.music.load(ai_settings.music_path)
         pygame.mixer.music.set_volume(ai_settings.music_volume)
-        pygame.mixer.music.play(-1)  # -1 = sonsuz təkrar
+        pygame.mixer.music.play(-1) 
 
     if os.path.exists(ai_settings.shoot_sound_path):
         shoot_sound = pygame.mixer.Sound(ai_settings.shoot_sound_path)
@@ -35,17 +34,17 @@ def run_game():
         (ai_settings.screen_width, ai_settings.screen_height))
     pygame.display.set_caption(ai_settings.caption)
 
-    # 60 FPS kilidi üçün saat
+    # 60 FPS kilidi
     clock = pygame.time.Clock()
 
-    # Səs
+    # Ses
     ai_settings.shoot_sound = load_audio(ai_settings)
 
-    # Oyun obyektləri
+    # Oyun abyektleri
     ship = Ship(ai_settings, screen)
     bullets = Group()
 
-    # Əsas oyun dövrəsi
+    # esas oyun dovresi
     while True:
         gf.check_events(ai_settings, screen, ship, bullets)
         ship.update()
