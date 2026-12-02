@@ -10,14 +10,12 @@ class Ship:
         self.screen = screen
         self.ai_settings = ai_settings
 
-        # Gəmi şəklini yükləyib ölçüləndiririk
         image_path = "assets/ship.png"
         size = (ai_settings.ship_width, ai_settings.ship_height)
         if os.path.exists(image_path):
             image = pygame.image.load(image_path).convert_alpha()
             self.image = pygame.transform.scale(image, size)
         else:
-            # Şəkil yoxdursa, sadə üçbucaq çəkirik
             self.image = pygame.Surface(size, pygame.SRCALPHA)
             w, h = size
             pygame.draw.polygon(self.image, (40, 90, 200),
@@ -26,14 +24,13 @@ class Ship:
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
-        # Gəmini ekranın alt mərkəzində yerləşdiririk
+        # geminin yerini teyin edir
         self.rect.centerx = self.screen_rect.centerx
         self.rect.bottom = self.screen_rect.bottom
 
-        # Hamar hərəkət üçün float mövqe
+        # Hamar hereket ucun
         self.center = float(self.rect.centerx)
 
-        # Hərəkət bayraqları
         self.moving_right = False
         self.moving_left = False
 
