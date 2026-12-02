@@ -9,13 +9,13 @@ class Bullet(Sprite):
         super().__init__()
         self.screen = screen
 
-        # Gülləni (0, 0)-da yaradıb gəminin üst mərkəzinə köçürürük
+        # gulleni geminin ortasina kocururuy
         self.rect = pygame.Rect(0, 0, ai_settings.bullet_width,
                                 ai_settings.bullet_height)
         self.rect.centerx = ship.rect.centerx
         self.rect.top = ship.rect.top
 
-        # Hamar hərəkət üçün float mövqe
+        # Hamar hereket ucun movqe
         self.y = float(self.rect.y)
 
         self.color = ai_settings.bullet_color
