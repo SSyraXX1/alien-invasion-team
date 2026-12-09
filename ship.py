@@ -11,7 +11,8 @@ class Ship:
         self.ai_settings = ai_settings
 
         # Gəmi şəklini yükləyib ölçüləndiririk
-        image_path = "assets/ship.png"
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        image_path = os.path.join(base_dir, "assets", "ship.png")
         size = (ai_settings.ship_width, ai_settings.ship_height)
         if os.path.exists(image_path):
             image = pygame.image.load(image_path).convert_alpha()
@@ -36,6 +37,10 @@ class Ship:
         # Hərəkət bayraqları
         self.moving_right = False
         self.moving_left = False
+
+        # Atəş vəziyyəti (Space basılıdırmı, növbəti atəşə neçə kadr qalıb)
+        self.firing = False
+        self.fire_cooldown = 0
 
     def update(self):
         """Bayraqlara görə gəmini hərəkət etdirir, ekrandan çıxmağa qoymur."""
