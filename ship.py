@@ -10,12 +10,15 @@ class Ship:
         self.screen = screen
         self.ai_settings = ai_settings
 
-        image_path = "assets/ship.png"
+        # Gəmi şəklini yükləyib ölçüləndiririk
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        image_path = os.path.join(base_dir, "assets", "ship.png")
         size = (ai_settings.ship_width, ai_settings.ship_height)
         if os.path.exists(image_path):
             image = pygame.image.load(image_path).convert_alpha()
             self.image = pygame.transform.scale(image, size)
         else:
+            # Şəkil yoxdursa, sadə üçbucaq çəkirik
             self.image = pygame.Surface(size, pygame.SRCALPHA)
             w, h = size
             pygame.draw.polygon(self.image, (40, 90, 200),
@@ -24,15 +27,20 @@ class Ship:
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
-        # geminin yerini teyin edir
+        # Gəmini ekranın alt mərkəzində yerləşdiririk
         self.rect.centerx = self.screen_rect.centerx
         self.rect.bottom = self.screen_rect.bottom
 
-        # Hamar hereket ucun
+        # Hamar hərəkət üçün float mövqe
         self.center = float(self.rect.centerx)
 
+        # Hərəkət bayraqları
         self.moving_right = False
         self.moving_left = False
+
+        # Atəş vəziyyəti (Space basılıdırmı, növbəti atəşə neçə kadr qalıb)
+        self.firing = False
+        self.fire_cooldown = 0
 
     def update(self):
         """Bayraqlara görə gəmini hərəkət etdirir, ekrandan çıxmağa qoymur."""
