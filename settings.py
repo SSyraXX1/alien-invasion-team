@@ -10,16 +10,34 @@ class Settings:
         self.fps = 60
 
         # Gəmi parametrləri
-        self.ship_speed_factor = 1.5
-        self.ship_width = 60
-        self.ship_height = 48
+        self.ship_speed_factor = 8
+        self.ship_width = 120
+        self.ship_height = 100
 
         # Güllə parametrləri
         self.bullet_speed_factor = 3
-        self.bullet_width = 3
-        self.bullet_height = 15
-        self.bullet_color = (60, 60, 60)
+        self.bullet_width = 10
+        self.bullet_height = 18
+        self.bullet_color = (30, 110, 255)
         self.bullets_allowed = 3
+        self.fire_cooldown_frames = 12   # Space basılı olanda iki atəş arası kadr sayı
+
+        # Turbo rejimi (Shift basılı saxlananda)
+        self.turbo_multiplier = 2        # 2 dəfə tez atəş, 2 dəfə çox güllə
+
+        # Yadplanetli parametrləri
+        self.alien_width = 60
+        self.alien_height = 44
+        self.alien_speed_min = 1.0       # ən yavaş düşmə sürəti
+        self.alien_speed_max = 2.2       # ən sürətli düşmə sürəti
+        self.aliens_per_wave_min = 2     # hər dalğada ən az 2
+        self.aliens_per_wave_max = 3     # hər dalğada ən çox 3
+        self.kills_per_extra_alien = 15  # hər 15 vurulandan sonra dalğaya +1 yadplanetli
+        self.max_aliens_on_screen = 6    # eyni anda ən çox 6 yadplanetli
+
+        # Sayğac parametrləri
+        self.score_font_size = 44
+        self.score_color = (30, 30, 30)
 
         # Səs parametrləri
         self.music_path = "assets/background.mp3"
